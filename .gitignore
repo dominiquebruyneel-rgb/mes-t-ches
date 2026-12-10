@@ -1,0 +1,4 @@
+config.php
+data/
+seed/*.json
+.DS_Store

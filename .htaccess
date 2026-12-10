@@ -1,0 +1,24 @@
+# Mes tâches (type Mail) — propre à ce dossier uniquement.
+Options -Indexes
+
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow, noarchive"
+  Header set X-Content-Type-Options "nosniff"
+</IfModule>
+
+# Fichiers internes jamais servis directement
+<FilesMatch "^(lib\.php|config\.php|config\.sample\.php|README\.md|router\.php)$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+  AddType font/woff2 .woff2
+</IfModule>
+
+# Le service worker doit toujours être frais
+<Files "sw.js">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "no-cache"
+  </IfModule>
+</Files>
